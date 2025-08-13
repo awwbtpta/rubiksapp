@@ -41,7 +41,7 @@ import {
 } from "lucide-react";
 // Solver library (two-phase / Kociemba). Ensure this dependency exists in your environment.
 // npm i cubejs
-import Cube from "cubejs"; // @ts-ignore
+import Cube from "cubejs";
 
 /**
  * Rubik's Cube Solver — Single-file React component
@@ -69,15 +69,6 @@ const COLOR_BY_FACE: Record<string, string> = {
   D: "#ffeb3b", // yellow
   L: "#f57c00", // orange
   B: "#1565c0", // blue
-};
-
-const FACE_NAME: Record<string, string> = {
-  U: "Up (White)",
-  R: "Right (Red)",
-  F: "Front (Green)",
-  D: "Down (Yellow)",
-  L: "Left (Orange)",
-  B: "Back (Blue)",
 };
 
 // Net layout: each face as 3x3. We'll render in a classic unfolded net.
@@ -346,7 +337,6 @@ const applyTurn = (
       spin("F", prime ? 3 : 1);
       const U2 = [p.U[6], p.U[7], p.U[8]];
       const Rc = [p.R[0], p.R[3], p.R[6]];
-      const D0 = [p.D[2], p.D[1], p.D[0]];
       const Lc = [p.L[8], p.L[5], p.L[2]];
       if (!prime) {
         [p.R[0], p.R[3], p.R[6]] = U2;
@@ -591,13 +581,6 @@ export default function RubiksCubeSolverApp() {
     setSolution([]);
     setActiveIdx(-1);
     setPlaying(false);
-  };
-
-  const copySolution = async () => {
-    const text = solution.join(" ");
-    try {
-      await navigator.clipboard.writeText(text);
-    } catch {}
   };
 
   const stepOnce = (dir: 1 | -1) => {
